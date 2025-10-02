@@ -1,0 +1,305 @@
+/* Team Selection Styles */
+.teamSelection {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin: 0 0 20px 0;
+  background: linear-gradient(45deg, #ff4db8, #ffb3d9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+}
+
+.header p {
+  font-size: 1.2rem;
+  color: #cccccc;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Teams Grid */
+.teamsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+/* Team Card */
+.teamCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 77, 184, 0.2);
+  border-radius: 15px;
+  padding: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 180px;
+}
+
+.teamCard:hover {
+  border-color: rgba(255, 77, 184, 0.5);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(255, 77, 184, 0.2);
+}
+
+.teamCard.selected {
+  border-color: #ff4db8;
+  background: rgba(255, 77, 184, 0.1);
+  box-shadow: 0 0 30px rgba(255, 77, 184, 0.4);
+  transform: translateY(-5px);
+}
+
+/* Team Logo */
+.teamLogo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 15px;
+  border: 3px solid rgba(255, 77, 184, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.teamLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.selected .teamLogo {
+  border-color: #ff4db8;
+  box-shadow: 0 0 15px rgba(255, 77, 184, 0.5);
+}
+
+/* Team Info */
+.teamInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.teamInfo h3 {
+  font-size: 1.3rem;
+  margin: 0 0 8px 0;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.teamInfo p {
+  font-size: 0.9rem;
+  color: #cccccc;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.selected .teamInfo h3 {
+  color: #ff4db8;
+}
+
+/* Selected Indicator */
+.selectedIndicator {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(45deg, #ff4db8, #e6007a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ffffff;
+  animation: checkmark 0.3s ease-out;
+}
+
+@keyframes checkmark {
+  0% { transform: scale(0) rotate(180deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Confirm Section */
+.confirmSection {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 77, 184, 0.3);
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.selectedTeamInfo {
+  margin-bottom: 25px;
+}
+
+.selectedTeamInfo h3 {
+  font-size: 1.5rem;
+  margin: 0 0 10px 0;
+  color: #ff4db8;
+  font-weight: bold;
+}
+
+.selectedTeamInfo p {
+  font-size: 1rem;
+  color: #cccccc;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Confirm Button */
+.confirmButton {
+  padding: 15px 40px;
+  background: linear-gradient(45deg, #ff4db8, #e6007a);
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(255, 77, 184, 0.3);
+}
+
+.confirmButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 77, 184, 0.4);
+  background: linear-gradient(45deg, #e6007a, #cc0066);
+}
+
+.confirmButton:active {
+  transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .teamsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .teamSelection {
+    padding: 20px 15px;
+  }
+  
+  .header h1 {
+    font-size: 2.2rem;
+  }
+  
+  .header p {
+    font-size: 1rem;
+  }
+  
+  .teamsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+  
+  .teamCard {
+    padding: 20px;
+    min-height: 160px;
+  }
+  
+  .teamLogo {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .teamInfo h3 {
+    font-size: 1.1rem;
+  }
+  
+  .teamInfo p {
+    font-size: 0.8rem;
+  }
+  
+  .confirmSection {
+    padding: 25px 20px;
+  }
+  
+  .confirmButton {
+    padding: 12px 30px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .teamsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .teamCard {
+    padding: 15px;
+    min-height: 140px;
+  }
+  
+  .teamLogo {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .teamInfo h3 {
+    font-size: 1rem;
+  }
+  
+  .teamInfo p {
+    font-size: 0.75rem;
+  }
+}
+
+/* Animations */
+.teamCard {
+  animation: fadeInUp 0.5s ease-out;
+  animation-delay: calc(var(--index, 0) * 0.05s);
+  animation-fill-mode: both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
