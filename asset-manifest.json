@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/Kurciv-IPL-2028/static/css/main.773dd59a.css",
+    "main.js": "/Kurciv-IPL-2028/static/js/main.b345bb27.js",
+    "service-worker.js": "/Kurciv-IPL-2028/service-worker.js",
+    "index.html": "/Kurciv-IPL-2028/index.html",
+    "main.773dd59a.css.map": "/Kurciv-IPL-2028/static/css/main.773dd59a.css.map",
+    "main.b345bb27.js.map": "/Kurciv-IPL-2028/static/js/main.b345bb27.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.773dd59a.css",
+    "static/js/main.b345bb27.js"
+  ]
+}
