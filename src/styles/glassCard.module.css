@@ -1,0 +1,138 @@
+.card {
+  position: relative;
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 24px;
+}
+
+.border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: var(--gradient-neon);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+.glowEffect {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: var(--gradient-neon);
+  border-radius: 22px;
+  opacity: 0;
+  filter: blur(10px);
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+/* Variants */
+.default {
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.primary {
+  border: 1px solid rgba(0, 212, 255, 0.4);
+  box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+}
+
+.secondary {
+  border: 1px solid rgba(179, 71, 217, 0.4);
+  box-shadow: 0 8px 32px rgba(179, 71, 217, 0.2);
+}
+
+.success {
+  border: 1px solid rgba(57, 255, 20, 0.4);
+  box-shadow: 0 8px 32px rgba(57, 255, 20, 0.2);
+}
+
+.danger {
+  border: 1px solid rgba(255, 0, 110, 0.4);
+  box-shadow: 0 8px 32px rgba(255, 0, 110, 0.2);
+}
+
+/* Hover effects */
+.hover:hover {
+  transform: translateY(-5px);
+}
+
+.hover:hover .border {
+  opacity: 0.6;
+}
+
+.default.hover:hover {
+  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.3);
+}
+
+.primary.hover:hover {
+  box-shadow: 0 12px 40px rgba(0, 212, 255, 0.4);
+}
+
+.secondary.hover:hover {
+  box-shadow: 0 12px 40px rgba(179, 71, 217, 0.4);
+}
+
+.success.hover:hover {
+  box-shadow: 0 12px 40px rgba(57, 255, 20, 0.4);
+}
+
+.danger.hover:hover {
+  box-shadow: 0 12px 40px rgba(255, 0, 110, 0.4);
+}
+
+/* Glow effect */
+.glow .glowEffect {
+  opacity: 0.3;
+  animation: cardGlow 3s ease-in-out infinite;
+}
+
+.glow:hover .glowEffect {
+  opacity: 0.6;
+}
+
+@keyframes cardGlow {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.02);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content {
+    padding: 16px;
+  }
+  
+  .card {
+    border-radius: 16px;
+  }
+  
+  .border {
+    border-radius: 16px;
+  }
+  
+  .glowEffect {
+    border-radius: 18px;
+  }
+}
